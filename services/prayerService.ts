@@ -1,4 +1,3 @@
-
 import { 
   Coordinates as AdhanCoords, 
   CalculationMethod, 
@@ -8,6 +7,7 @@ import { Coordinates, UserSettings, PrayerTimeInfo } from '../types';
 
 export function getPrayerTimes(coords: Coordinates, settings: UserSettings): PrayerTimeInfo[] {
   const date = new Date();
+  const isFriday = date.getDay() === 5;
   const adhanCoords = new AdhanCoords(coords.latitude, coords.longitude);
   
   let params;
@@ -29,19 +29,16 @@ export function getPrayerTimes(coords: Coordinates, settings: UserSettings): Pra
     default: params = methods.MuslimWorldLeague();
   }
 
-  // Use string literals to avoid "undefined" enum issues
-  // Madhhab values in adhan are 'shafi' and 'hanafi'
   params.madhhab = settings.madhhab === 'Hanafi' ? 'hanafi' : 'shafi';
 
   const prayerTimesData = new PrayerTimes(adhanCoords, date, params);
-  const current = prayerTimesData.currentPrayer(); // returns string like 'fajr'
-  const next = prayerTimesData.nextPrayer();       // returns string like 'dhuhr'
+  const current = prayerTimesData.currentPrayer(); 
+  const next = prayerTimesData.nextPrayer();       
 
-  // Prayer values in adhan are strings: 'fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'
   const list = [
     { name: 'Fajr', time: prayerTimesData.fajr, id: 'fajr' },
     { name: 'Sunrise', time: prayerTimesData.sunrise, id: 'sunrise' },
-    { name: 'Dhuhr', time: prayerTimesData.dhuhr, id: 'dhuhr' },
+    { name: isFriday ? 'Juma' : 'Dhuhr', time: prayerTimesData.dhuhr, id: 'dhuhr' },
     { name: 'Asr', time: prayerTimesData.asr, id: 'asr' },
     { name: 'Maghrib', time: prayerTimesData.maghrib, id: 'maghrib' },
     { name: 'Isha', time: prayerTimesData.isha, id: 'isha' },

@@ -1,4 +1,3 @@
-
 export type ContentType = 'Quran' | 'Hadith' | 'Reminders' | 'Salah';
 
 export interface Reminder {
@@ -29,7 +28,7 @@ export interface UserSettings {
 
 export enum AppView {
   FEED = 'FEED',
-  NIMAZ = 'NIMAZ',
+  SALAH = 'SALAH',
   FAVORITES = 'FAVORITES',
   SETTINGS = 'SETTINGS'
 }
