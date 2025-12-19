@@ -1,0 +1,7 @@
+{
+  "name": "Noor Daily",
+  "description": "A minimal, respectful Islamic companion for daily authentic reminders from Quran, Hadith, and scholarly wisdom.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
